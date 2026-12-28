@@ -44,8 +44,7 @@ This repository uses **Argo CD `ApplicationSet` generators** running in Supervis
 ├── infrastructure/
 │   ├── base/
 │   │   ├── cluster/                                # Generic v1beta2 Cluster skeleton + CIDRs
-│   │   ├── addons/                                 # Shared label-gated AddonInstall bases
-│   │   └── addon-configs/                          # Reusable AddonConfig bases (custom values)
+│   │   └── addons/                                 # Shared label-gated AddonInstall bases
 │   ├── components/
 │   │   ├── addons/                                 # Patches addons.kubernetes.vmware.com/* labels
 │   │   ├── cluster-var-injector/                   # Injects clusterName into Cluster & AddonConfigs
