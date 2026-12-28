@@ -1,0 +1,260 @@
+{
+	"version": "9.1.2.0",
+	"vcfInstanceName": "mt-i01",
+	"sddcId": "mt-i01-m01",
+	"ceipEnabled": true,
+	"workflowType": "VCF",
+	"dnsSpec": {
+		"subdomain": "vcf.lab",
+		"nameservers": [
+			"172.30.30.2"
+		]
+	},
+	"ntpServers": [
+		"172.30.30.2"
+	],
+	"hostSpecs": [
+		{
+			"hostname": "esx01.vcf.lab",
+			"sslThumbprint": "",
+			"credentials": {
+				"username": "root",
+				"password": "change-it"
+			}
+		},
+		{
+			"hostname": "esx02.vcf.lab",
+			"sslThumbprint": "",
+			"credentials": {
+				"username": "root",
+				"password": "change-it"
+			}
+		},
+		{
+			"hostname": "esx03.vcf.lab",
+			"sslThumbprint": "",
+			"credentials": {
+				"username": "root",
+				"password": "change-it"
+			}
+		}
+	],
+	"networkSpecs": [
+		{
+			"networkType": "MANAGEMENT",
+			"ipAddressVersion": "IPv4",
+			"subnet": "172.30.20.0/24",
+			"gateway": "172.30.20.1",
+			"vlanId": "20",
+			"activeUplinks": [
+				"uplink1"
+			],
+			"portGroupKey": "mt-i01-m01-cl01-vds01-pg-esx-mgmt",
+			"standbyUplinks": [
+
+			],
+			"teamingPolicy": "loadbalance_loadbased"
+		},
+		{
+			"networkType": "VM_MANAGEMENT",
+			"ipAddressVersion": "IPv4",
+			"subnet": "172.30.30.0/24",
+			"gateway": "172.30.30.1",
+			"vlanId": "30",
+			"activeUplinks": [
+				"uplink1"
+			],
+			"portGroupKey": "mt-i01-m01-cl01-vds01-pg-vm-mgmt",
+			"standbyUplinks": [
+
+			],
+			"teamingPolicy": "loadbalance_loadbased"
+		},
+		{
+			"networkType": "VMOTION",
+			"ipAddressVersion": "IPv4",
+			"subnet": "172.30.40.0/24",
+			"gateway": "172.30.40.1",
+			"vlanId": "40",
+			"mtu": 9000,
+			"includeIpAddressRanges": [
+				{
+					"startIpAddress": "172.30.40.2",
+					"endIpAddress": "172.30.40.254"
+				}
+			],
+			"activeUplinks": [
+				"uplink1"
+			],
+			"portGroupKey": "mt-i01-m01-cl01-vds01-pg-vmotion",
+			"standbyUplinks": [
+
+			],
+			"teamingPolicy": "loadbalance_loadbased"
+		},
+		{
+			"networkType": "VSAN",
+			"ipAddressVersion": "IPv4",
+			"subnet": "172.30.50.0/24",
+			"gateway": "172.30.50.1",
+			"vlanId": "50",
+			"mtu": 9000,
+			"includeIpAddressRanges": [
+				{
+					"startIpAddress": "172.30.50.2",
+					"endIpAddress": "172.30.50.254"
+				}
+			],
+			"activeUplinks": [
+				"uplink1"
+			],
+			"portGroupKey": "mt-i01-m01-cl01-vds01-pg-vsan",
+			"standbyUplinks": [
+
+			],
+			"teamingPolicy": "loadbalance_loadbased"
+		}
+	],
+	"vspClusterSpec": {
+		"ipv4Pool": {
+			"ipRange": {
+				"startIpAddress": "172.30.30.60",
+				"endIpAddress": "172.30.30.89"
+			}
+		},
+		"platformFqdn": "vcfs.vcf.lab",
+		"instanceFqdn": "vcfi.vcf.lab",
+		"fleetFqdn": "fleet.vcf.lab",
+		"systemUserPassword": "change-it",
+		"size": "small",
+		"name": "mt-i01-m01-vmsp-01",
+		"internalClusterCidrIpv4": "198.18.0.0/15",
+		"useExistingDeployment": false
+	},
+	"nsxtSpec": {
+		"transportVlanId": "60",
+		"ipAddressPoolSpec": {
+			"name": "mt-i01-m01-cl01-tep01",
+			"description": "mt-i01-m01-cl01-tep01 descr",
+			"subnets": [
+				{
+					"cidr": "172.30.60.0/24",
+					"gateway": "172.30.60.1",
+					"ipAddressPoolRanges": [
+						{
+							"start": "172.30.60.2",
+							"end": "172.30.60.254"
+						}
+					]
+				}
+			]
+		},
+		"nsxtManagerSize": "medium",
+		"vipFqdn": "nsx.vcf.lab",
+		"nsxtAdminPassword": "change-it",
+		"nsxtAuditPassword": "change-it",
+		"rootNsxtManagerPassword": "change-it",
+		"useExistingDeployment": false,
+		"nsxtManagers": [
+			{
+				"hostname": "nsxmgr01a.vcf.lab"
+			}
+		]
+	},
+	"vcfOperationsSpec": {
+		"applianceSize": "small",
+		"adminUserPassword": "change-it",
+		"useExistingDeployment": false,
+		"nodes": [
+			{
+				"hostname": "ops01.vcf.lab",
+				"rootUserPassword": "change-it",
+				"type": "master"
+			}
+		]
+	},
+	"vidbSpec": {
+		"hostname": "vidb.vcf.lab"
+	},
+	"vcfOperationsCollectorSpec": {
+		"applianceSize": "small",
+		"hostname": "opsproxy01.vcf.lab",
+		"rootUserPassword": "change-it",
+		"useExistingDeployment": false
+	},
+	"licenseServerSpec": {
+		"hostname": "license.vcf.lab"
+	},
+	"vcenterSpec": {
+		"vcenterHostname": "vc01.vcf.lab",
+		"adminUserSsoPassword": "change-it",
+		"rootVcenterPassword": "change-it",
+		"vmSize": "small",
+		"storageSize": "lstorage",
+		"ssoDomain": "vsphere.local",
+		"useExistingDeployment": false
+	},
+	"clusterSpec": {
+		"datacenterName": "mt-i01-m01-dc01",
+		"clusterName": "mt-i01-m01-cl01"
+	},
+	"datastoreSpec": {
+		"vsanSpec": {
+			"vsanDedup": false,
+			"failuresToTolerate": 1,
+			"esaConfig": {
+				"enabled": true,
+				"skipHclAutoDiskClaim": true
+			},
+			"datastoreName": "mt-i01-m01-cl01-ds-vsan01",
+			"encryptionConfig": {
+				"dataInTransitConfig": {
+					"enable": false
+				}
+			}
+		}
+	},
+	"dvsSpecs": [
+		{
+			"dvsName": "mt-i01-m01-cl01-vds01",
+			"networks": [
+				"MANAGEMENT",
+				"VM_MANAGEMENT",
+				"VMOTION",
+				"VSAN"
+			],
+			"mtu": 9000,
+			"nsxtSwitchConfig": {
+				"transportZones": [
+					{
+						"name": "overlay-tz-mgmt-nsxt",
+						"transportType": "OVERLAY"
+					}
+				]
+			},
+			"vmnicsToUplinks": [
+				{
+					"id": "vmnic1",
+					"uplink": "uplink1"
+				}
+			],
+			"nsxTeamings": [
+				{
+					"policy": "LOADBALANCE_SRCID",
+					"activeUplinks": [
+						"uplink1"
+					],
+					"standByUplinks": null
+				}
+			],
+			"lagSpecs": null,
+			"isValid": true
+		}
+	],
+	"sddcManagerSpec": {
+		"hostname": "sddcmgr.vcf.lab",
+		"sslThumbprint": "",
+		"localUserPassword": "change-it",
+		"useExistingDeployment": true
+	}
+}
