@@ -47,7 +47,7 @@ This repository uses **Argo CD `ApplicationSet` generators** running in Supervis
 │   │   └── addons/                                 # Shared label-gated AddonInstall bases
 │   ├── components/
 │   │   ├── addons/                                 # Patches addons.kubernetes.vmware.com/* labels
-│   │   ├── cluster-var-injector/                   # Injects clusterName into Cluster & AddonConfigs
+│   │   ├── cluster-var-injector/                   # Injects clusterName into the Cluster name
 │   │   └── envs/dev/                               # Pins ClusterClass, VKr, VM/StorageClass, AddonReleases
 │   ├── profiles/dev/                               # Composes cluster base + dev env + default add-ons
 │   └── clusters/argo-vks-demo/
