@@ -1,0 +1,18 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: shared-contour
+  labels:
+    app.kubernetes.io/name: contour
+spec:
+  addonRef:
+    name: contour
+  releaseFilter:
+    ref:
+      name: replace-me
+      namespace: vmware-system-vks-public
+  clusters:
+    - selector:
+        matchLabels:
+          addons.kubernetes.vmware.com/contour: "enabled"
+  stopMatchingBehavior: Delete

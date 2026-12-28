@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-apps
+  namespace: heimdall-demo
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  type: workload
+          - git:
+              repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+              revision: main
+              directories:
+                - path: "infrastructure/clusters/{{.metadata.labels.namespace}}/{{.name}}/apps"
+  template:
+    metadata:
+      name: "{{.metadata.labels.namespace}}-{{.name}}-apps"
+    spec:
+      project: default
+      source:
+        repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+        targetRevision: main
+        path: "{{.path.path}}"
+      destination:
+        server: "{{.server}}"
+        namespace: external-secrets
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+        retry:
+          limit: 15
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 5m

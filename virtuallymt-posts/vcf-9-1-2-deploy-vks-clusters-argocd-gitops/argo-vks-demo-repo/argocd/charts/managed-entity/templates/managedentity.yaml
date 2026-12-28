@@ -1,0 +1,16 @@
+apiVersion: argocd-service.vsphere.vmware.com/v1alpha1
+kind: ManagedEntity
+metadata:
+  name: {{ .Values.clusterNamespace }}-{{ .Values.clusterName }}-registration
+  namespace: {{ .Release.Namespace }}
+spec:
+  clusterName: {{ .Values.clusterName }}
+  targetRef:
+    apiGroup: cluster.x-k8s.io
+    kind: Cluster
+    name: {{ .Values.clusterName }}
+    namespace: {{ .Values.clusterNamespace }}
+  secretLabels:
+    type: workload
+    namespace: {{ .Values.clusterNamespace }}
+    env: {{ .Values.env }}

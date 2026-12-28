@@ -1,0 +1,29 @@
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: replace-me
+  labels: {}
+spec:
+  clusterNetwork:
+    services:
+      cidrBlocks: ["10.96.0.0/12"]
+    pods:
+      cidrBlocks: ["10.95.0.0/16"]
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: replace-me
+      namespace: vmware-system-vks-public
+    version: replace-me
+    controlPlane:
+      replicas: 1
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: node-pool-1
+          replicas: 2
+    variables:
+      - name: vmClass
+        value: replace-me
+      - name: storageClass
+        value: replace-me

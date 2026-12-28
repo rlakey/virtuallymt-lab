@@ -1,0 +1,18 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: shared-external-secrets
+  labels:
+    app.kubernetes.io/name: external-secrets
+spec:
+  addonRef:
+    name: external-secrets
+  releaseFilter:
+    ref:
+      name: replace-me
+      namespace: vmware-system-vks-public
+  clusters:
+    - selector:
+        matchLabels:
+          addons.kubernetes.vmware.com/external-secrets: "enabled"
+  stopMatchingBehavior: Delete

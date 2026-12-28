@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-registration
+  namespace: heimdall-demo
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  type: supervisor-ns
+          - git:
+              repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+              revision: main
+              directories:
+                - path: "infrastructure/clusters/{{.metadata.labels.namespace}}/*"
+                - path: "infrastructure/clusters/{{.metadata.labels.namespace}}/namespace-resources"
+                  exclude: true
+  template:
+    metadata:
+      name: "{{.metadata.labels.namespace}}-{{.path.basename}}-registration"
+    spec:
+      project: default
+      source:
+        repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+        targetRevision: main
+        path: argocd/charts/managed-entity
+        helm:
+          parameters:
+            - name: clusterName
+              value: "{{.path.basename}}"
+            - name: clusterNamespace
+              value: "{{.metadata.labels.namespace}}"
+            - name: env
+              value: "{{.metadata.labels.env}}"
+      destination:
+        server: "https://kubernetes.default.svc/?context=heimdall-demo"
+        namespace: heimdall-demo
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

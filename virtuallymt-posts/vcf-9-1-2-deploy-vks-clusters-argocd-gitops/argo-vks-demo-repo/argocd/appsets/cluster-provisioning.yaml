@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-provisioning
+  namespace: heimdall-demo
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  type: supervisor-ns
+          - git:
+              repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+              revision: main
+              directories:
+                - path: "infrastructure/clusters/{{.metadata.labels.namespace}}/*"
+                - path: "infrastructure/clusters/{{.metadata.labels.namespace}}/namespace-resources"
+                  exclude: true
+  template:
+    metadata:
+      name: "{{.metadata.labels.namespace}}-{{.path.basename}}-cluster"
+    spec:
+      project: default
+      source:
+        repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+        targetRevision: main
+        path: "{{.path.path}}"
+      destination:
+        server: "{{.server}}"
+        namespace: "{{.metadata.labels.namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

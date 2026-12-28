@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-vks-demo-root
+  namespace: heimdall-demo
+spec:
+  project: default
+  source:
+    repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/argo-vks-demo.git
+    targetRevision: main
+    path: argocd/appsets
+  destination:
+    server: "https://kubernetes.default.svc/?context=heimdall-demo"
+    namespace: heimdall-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
