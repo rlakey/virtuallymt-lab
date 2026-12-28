@@ -1,0 +1,16 @@
+# Optional: tlsCertificate block for the Harbor service config. Never commit the real private key.
+tlsCertificate:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    <vis-root-ca-pem>
+    -----END CERTIFICATE-----
+  tls.crt: |
+    -----BEGIN CERTIFICATE-----
+    <harbor-server-cert-pem>
+    -----END CERTIFICATE-----
+  tls.key: |
+    -----BEGIN PRIVATE KEY-----
+    <harbor-private-key-pem>
+    -----END PRIVATE KEY-----
+  tlsSecretLabels:
+    managed-by: vmware-vRegistry

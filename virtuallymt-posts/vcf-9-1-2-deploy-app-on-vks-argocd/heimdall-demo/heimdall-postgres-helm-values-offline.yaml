@@ -1,0 +1,37 @@
+# heimdall-postgres-helm-values-offline.yaml
+global:
+  security:
+    allowInsecureImages: true
+  postgresql:
+    auth:
+      username: "postgres"
+      database: "heimdall_db"
+      existingSecret: "heimdallsecrets"
+      secretKeys:
+        adminPasswordKey: "postgresql-password"
+  defaultFips: restricted
+
+image:
+  registry: depot.kube-system.svc
+  repository: library/bitnami/postgresql
+  tag: latest
+  pullPolicy: IfNotPresent
+
+auth:
+  enablePostgresUser: true
+  existingSecret: "heimdallsecrets"
+  usePasswordFiles: true
+
+architecture: standalone
+
+primary:
+  resourcesPreset: "nano"
+  persistence:
+    enabled: true
+    size: 8Gi
+
+volumePermissions:
+  enabled: false
+
+metrics:
+  enabled: false

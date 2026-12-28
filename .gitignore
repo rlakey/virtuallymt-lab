@@ -1,0 +1,25 @@
+# Real copies of the *.example.* templates
+heimdall-secret-store.yaml
+ca-clusterissuer-values.yaml
+harbor-tls-values.yaml
+supervisor-service-*.yml
+!*.example.yaml
+!*.example.yml
+
+# Credentials, keys and certificates
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*kubeconfig*
+.env
+activation-code
+depotpass
+
+# Downloads: vendor packages, image bundles and Helm charts
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+virtuallymt-posts/*/heimdall-demo/charts/

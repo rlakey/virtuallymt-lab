@@ -1,0 +1,13 @@
+# argo-instance.yaml
+apiVersion: argocd-service.vsphere.vmware.com/v1alpha1
+kind: ArgoCD
+metadata:
+  name: heimdall-argocd
+  namespace: heimdall-demo
+spec:
+  version: "3.5.8+vmware.1-vks.1"
+  url: "https://argocd.vcf.lab"
+  server:
+    tlsCert:
+      secretRef:
+        name: argocd-server-custom-tls

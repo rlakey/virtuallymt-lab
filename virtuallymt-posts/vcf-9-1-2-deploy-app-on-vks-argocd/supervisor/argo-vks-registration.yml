@@ -1,0 +1,26 @@
+# argo-vks-registration.yml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: argocd-vks-access-binding
+  namespace: heimdall-demo
+subjects:
+  - kind: ServiceAccount
+    name: argocd-k8s-sa
+    namespace: heimdall-demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: argocd-manage-vks
+---
+apiVersion: argocd-service.vsphere.vmware.com/v1alpha1
+kind: ManagedEntity
+metadata:
+  name: heimdall-vks-registration
+  namespace: heimdall-demo
+spec:
+  targetRef:
+    apiGroup: cluster.x-k8s.io
+    kind: Cluster
+    name: heimdall-vks
+    namespace: heimdall-demo

@@ -1,0 +1,15 @@
+# argo-tls-cert.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-server-tls-cert
+  namespace: heimdall-demo
+spec:
+  secretName: argocd-server-custom-tls
+  commonName: argocd.vcf.lab
+  dnsNames:
+    - argocd.vcf.lab
+  issuerRef:
+    name: ca-clusterissuer
+    kind: ClusterIssuer
+    group: cert-manager.io

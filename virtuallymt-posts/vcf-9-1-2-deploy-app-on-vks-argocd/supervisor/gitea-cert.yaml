@@ -1,0 +1,17 @@
+# gitea-cert.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gitea-tls-cert
+  namespace: heimdall-demo
+spec:
+  secretName: gitea-tls
+  commonName: gitea.vcf.lab
+  dnsNames:
+    - gitea.vcf.lab
+    - gitea.heimdall-demo.svc.cluster.local
+    - gitea
+  issuerRef:
+    name: ca-clusterissuer
+    kind: ClusterIssuer
+    group: cert-manager.io

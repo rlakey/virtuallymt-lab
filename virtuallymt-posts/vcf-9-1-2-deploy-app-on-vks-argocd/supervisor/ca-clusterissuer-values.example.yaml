@@ -1,0 +1,3 @@
+# Paste into YAML Service Config in vCenter. tls_key is a CA private key: never commit real values.
+tls_crt: <base64-encoded-ca-cert>
+tls_key: <base64-encoded-ca-private-key>

@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: heimdall-ingress-cert
+  namespace: heimdall
+spec:
+  secretName: heimdall-ingress-secret
+  issuerRef:
+    name: heimdall-ca-issuer
+  commonName: heimdall.vcf.lab
+  dnsNames:
+    - heimdall.vcf.lab

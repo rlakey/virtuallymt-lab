@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heimdall-web
+  namespace: heimdall
+  labels:
+    app: heimdall-web
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: heimdall-web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: heimdall-web
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: heimdall-web
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: heimdall-web
+          image: depot.kube-system.svc/library/mitre/heimdall2:2.15.0
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 3000
+              name: heimdall-web
+          resources:
+            limits:
+              memory: 1Gi
+            requests:
+              cpu: "500m"
+              memory: 1Gi
+          env:
+            - name: DATABASE_HOST
+              value: heimdall-postgresql
+            - name: DATABASE_NAME
+              value: heimdall_db
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: heimdallsecrets
+                  key: postgresql-password
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: heimdallsecrets
+                  key: JWT_SECRET
+            - name: JWT_EXPIRE_TIME
+              value: 1d
+            - name: NODE_ENV
+              value: production
+            - name: REGISTRATION_DISABLED
+              value: "false"
+            - name: EXTERNAL_URL
+              value: "https://heimdall.vcf.lab"
+            - name: LDAP_ENABLED
+              value: "false"
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: heimdallsecrets
+                  key: ADMIN_PASSWORD
+            - name: API_KEY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: heimdallsecrets
+                  key: API_KEY_SECRET

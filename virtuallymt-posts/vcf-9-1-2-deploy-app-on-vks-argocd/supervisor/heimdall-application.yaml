@@ -1,0 +1,30 @@
+# heimdall-application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: heimdall
+  namespace: heimdall-demo
+spec:
+  project: default
+  destination:
+    namespace: heimdall
+    server: https://172.30.80.13:6443
+  sources:
+    - repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/heimdall-demo.git
+      path: heimdall
+      targetRevision: HEAD
+      ref: values
+    - repoURL: https://gitea.heimdall-demo.svc.cluster.local/admin/heimdall-demo.git
+      path: charts/postgresql
+      targetRevision: main
+      helm:
+        releaseName: heimdall
+        valueFiles:
+          - $values/heimdall-postgres-helm-values-offline.yaml
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

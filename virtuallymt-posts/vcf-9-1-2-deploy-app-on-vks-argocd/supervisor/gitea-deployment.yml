@@ -1,0 +1,100 @@
+# gitea-deployment.yml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gitea-data
+  namespace: heimdall-demo
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: mt-i01-m01-cl01-autoraid
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitea
+  namespace: heimdall-demo
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: gitea
+  template:
+    metadata:
+      labels:
+        app: gitea
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: gitea
+          image: depot.kube-system.svc/library/gitea:28.5-rootless
+          ports:
+            - name: https
+              containerPort: 3000
+            - name: ssh
+              containerPort: 2222
+          env:
+            - name: GITEA__database__DB_TYPE
+              value: sqlite3
+            - name: GITEA__server__PROTOCOL
+              value: https
+            - name: GITEA__server__HTTP_PORT
+              value: "3000"
+            - name: GITEA__server__DOMAIN
+              value: gitea.vcf.lab
+            - name: GITEA__server__ROOT_URL
+              value: https://gitea.vcf.lab/
+            - name: GITEA__server__CERT_FILE
+              value: /etc/gitea/certs/tls.crt
+            - name: GITEA__server__KEY_FILE
+              value: /etc/gitea/certs/tls.key
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/gitea
+              subPath: data
+            - name: data
+              mountPath: /etc/gitea
+              subPath: config
+            - name: gitea-tls
+              mountPath: /etc/gitea/certs
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: gitea-data
+        - name: gitea-tls
+          secret:
+            secretName: gitea-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitea
+  namespace: heimdall-demo
+spec:
+  type: LoadBalancer
+  selector:
+    app: gitea
+  ports:
+    - name: https
+      port: 443
+      targetPort: 3000
+    - name: ssh
+      port: 2222
+      targetPort: 2222
