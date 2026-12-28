@@ -1,8 +1,13 @@
 # Deploy a VKS Cluster & GitOps App with Argo CD on VCF 9.1.2
 
+[![Cover image for the post: Deploy a VKS Cluster & GitOps App with Argo CD on VCF 9.1.2](cover.png)](https://virtuallymt.com/posts/vcf-9-1-2-deploy-app-on-vks-argocd/)
+
 Files for [this post](https://virtuallymt.com/posts/vcf-9-1-2-deploy-app-on-vks-argocd/). Written for VCF 9.1.2.0, VKS 3.8.1, Argo CD 3.5.8 and Heimdall 2.15.0.
 
 The post has steps between these files, so follow it for the full order.
+
+- **Lab values:** change the `vcf.lab` names, `172.30.80.x` addresses and `mt-i01-m01-cl01-autoraid` storage class to match your environment.
+- **Templates:** copy each `.example.yaml` file, remove `.example` from the name, and replace every `<placeholder>`. Git ignores the copies.
 
 | Order | File | Post section | Where it goes |
 | :--- | :--- | :--- | :--- |

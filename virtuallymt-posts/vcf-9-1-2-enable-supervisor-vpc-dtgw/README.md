@@ -1,5 +1,7 @@
 # Enable vSphere Supervisor with VPC Networking on VCF 9.1.2
 
+[![Cover image for the post: Enable vSphere Supervisor with VPC Networking on VCF 9.1.2](cover.png)](https://virtuallymt.com/posts/vcf-9-1-2-enable-supervisor-vpc-dtgw/)
+
 Files for [this post](https://virtuallymt.com/posts/vcf-9-1-2-enable-supervisor-vpc-dtgw/). Written for VCF 9.1.2.0 and VCF Download Tool 9.1.2.0.
 
 Run both scripts on the offline depot, in this order:
